@@ -26,10 +26,10 @@ st.markdown("""
     .tip-card { padding: 15px; border-radius: 8px; background-color: #FFF9E6; border-left: 5px solid #F1C40F; margin-top: 10px; font-size: 0.95rem; }
     .outfit-item { font-size: 1.1rem; margin-bottom: 8px; }
 </style>
-""", unsafe_content_type=True)
+""", unsafe_allow_html=True)
 
 
-# --- Core Functions (Adapted from weather_thing.py) ---
+# --- Core Functions ---
 
 def get_weather_data(city_name, api_key):
     base_url = "http://api.openweathermap.org/data/2.5/weather"
@@ -160,13 +160,13 @@ else:
                     <div class="outfit-item"><b>👖 下裝選擇：</b> {res['outfit']['下裝']}</div>
                     <div class="outfit-item"><b>🎒 配件點綴：</b> {res['outfit']['配件']}</div>
                 </div>
-                """, unsafe_content_type=True)
+                """, unsafe_allow_html=True)
                 
                 # 3. Special Smart Tips
                 if res['tips']:
                     st.markdown("### 💡 智能生活提醒")
                     for tip in res['tips']:
-                        st.markdown(f'<div class="tip-card">{tip}</div>', unsafe_content_type=True)
+                        st.markdown(f'<div class="tip-card">{tip}</div>', unsafe_allow_html=True)
                 
                 st.caption(f"數據更新時間：{res['time']}")
                 
